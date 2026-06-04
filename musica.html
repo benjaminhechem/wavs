@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>WAVS - Música</title>
+    <link href="css/estilo.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar-menu">
+            <input type="checkbox" id="btn-menu">
+            <label for="btn-menu" class="icon-menu">☰</label>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">TOP 10</a></li>
+                    <li><a href="musica.html" class="active">Music</a></li>
+                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="shows.html">Shows</a></li>
+                    <li><a href="aboutwavs.html">About</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-layout">
+            
+            <header>
+                <div id="user-profile">
+                    <img src="imagenes/julianjules.jpg" alt="Avatar Julian Jules" class="avatar-user">
+                    <span class="profile-name">Julian Jules</span>
+                </div>
+                <div id="brand-area">
+                    <span class="brand-text">WAVS</span>
+                    <div class="search-box">Buscar...</div>
+                </div>
+            </header>
+
+            <main class="music-page-main">
+                
+                <div class="music-left-col">
+                    <div class="music-title-bar">
+                        <h2>Música</h2>
+                        <span class="settings-icon"></span>
+                    </div>
+
+                    <div class="filter-tabs">
+                        <button class="tab-btn active">Playlists</button>
+                        <button class="tab-btn">Podcast</button>
+                        <button class="tab-btn">Radio</button>
+                    </div>
+
+                    <div class="featured-tracks-container">
+                        <div class="music-row-card">
+                            <div class="track-cover-wrapper">
+                                <img src="imagenes/album7.jpg" alt="Portada album1">
+                            </div>
+                            <div class="track-row-text">
+                                <span>Solomun - GOOD</span>
+                            </div>
+                        </div>
+
+                        <div class="music-row-card">
+                            <div class="track-cover-wrapper">
+                                <img src="imagenes/album2.jpg" alt="Portada album2">
+                            </div>
+                            <div class="track-row-text">
+                                <span>Soda - Hola</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="music-right-col">
+                    <div class="albums-grid music-grid-3col">
+                        <div class="album-card">
+                            <img src="imagenes/album1.jpg" alt="Portada album1">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album2.jpg" alt="Portada album2">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album3.webp" alt="Portada album3">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album4.jpg" alt="Portada album4">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album5.jpg" alt="Portada album5">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album6.jpg" alt="Portada album6">
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="fixed-audio-player">
+        <div class="current-track-info">
+            <div class="mini-cover"></div>
+            <span>BLA BLA BLA - J. Jones</span>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn">⏮</button>
+            <button class="control-btn play-main">▶</button>
+            <button class="control-btn">⏭</button>
+        </div>
+    </footer>
+
+</body>
+</html>

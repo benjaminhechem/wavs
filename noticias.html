@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>WAVS - Noticias</title>
+    <link href="css/estilo.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar-menu">
+            <input type="checkbox" id="btn-menu">
+            <label for="btn-menu" class="icon-menu">☰</label>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">TOP 10</a></li>
+                    <li><a href="musica.html">Music</a></li>
+                    <li><a href="noticias.html" class="active">Noticias</a></li>
+                    <li><a href="shows.html">Shows</a></li>
+                    <li><a href="aboutwavs.html">About</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-layout">
+            
+            <header>
+                <div id="user-profile">
+                    <img src="imagenes/julianjules.jpg" alt="Avatar Julian Jules" class="avatar-user">
+                    <span class="profile-name">Julian Jules</span>
+                </div>
+                <div id="brand-area">
+                    <span class="brand-text">WAVS</span>
+                    <div class="search-box">Buscar...</div>
+                </div>
+            </header>
+
+            <main class="news-main-container">
+                
+                <div class="news-title-bar">
+                    <h2>Noticias</h2>
+                    <span class="filter-icon"></span>
+                </div>
+
+                <div class="news-feed">
+                    
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="imagenes/solomun.jpg" alt="Solomun Original Master">
+                        </div>
+                        <div class="news-text-content">
+                            <h3>Solomun</h3>
+                            <p>Solomun confirma su residencia extendida en Ibiza para el verano 2026. El líder de Diynamic promete sesiones...</p>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="imagenes/jamiejones.jpg" alt="Circo Loco - Jamie Jones">
+                        </div>
+                        <div class="news-text-content">
+                            <h3>Jamie Jones</h3>
+                            <p>Jamie Jones expande su concepto "Paradise" con una nueva gira global. El DJ galés llevará su característico groove...</p>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="imagenes/argy.jpg" alt="Argy Album Afterlife">
+                        </div>
+                        <div class="news-text-content">
+                            <h3>Argy</h3>
+                            <p>Argy anuncia su regreso al estudio para un nuevo álbum con Afterlife. El artista griego presentará un concepto...</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="fixed-audio-player">
+        <div class="current-track-info">
+            <div class="mini-cover"></div>
+            <span>BLA BLA BLA - J. Jones</span>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn">⏮</button>
+            <button class="control-btn play-main">▶</button>
+            <button class="control-btn">⏭</button>
+        </div>
+    </footer>
+
+</body>
+</html>

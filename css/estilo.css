@@ -1,0 +1,610 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Noto+Sans+Cham:wght@100..900&display=swap');
+
+/* ==========================================================================
+   1. RESET TOTAL Y REGLAS GLOBALES
+   ========================================================================== */
+*{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Google Sans Flex", sans-serif;
+    background-color: #363636;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+h1, h2, h3 {
+    font-family: "Noto Sans Cham", sans-serif;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   2. FORMATO MOBILE (CELULARES: 0PX A 767PX)
+   ========================================================================== */
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 90px;
+}
+
+#btn-menu {
+    display: none;
+}
+
+.icon-menu {
+    display: block;
+    color: white;
+    font-size: 2em;
+    background-color: #4a59ff;
+    padding: 0.3em;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+.sidebar-menu {
+    width: 100%;
+    background-color: #4a59ff;
+}
+
+.sidebar-menu nav {
+    display: none;
+    background-color: #4a59ff;
+    padding: 1em;
+    width: 100%;
+}
+
+#btn-menu:checked ~ nav {
+    display: block;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    justify-content: center;
+    align-items: center;
+}
+
+.sidebar-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.main-layout {
+    width: 100%;
+    padding: 1em;
+}
+
+header {
+    background-color: #363636;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    align-items: center;
+    margin-bottom: 1.5em;
+}
+
+#user-profile{
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 0.5em;
+}
+
+.avatar-user {
+    border-radius: 50%;
+    width: 70px;         
+    height: 70px;        
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 1.3em;
+}
+
+#brand-area {
+    text-align: center;
+}
+
+.brand-text {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #4a59ff;
+    display: block;
+}
+
+.search-box {
+    background: #4a59ff; 
+    color: white;
+    padding: 0.6em 1em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    text-align: left;
+    width: 100%;        
+    max-width: 100%;   
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5em;
+}
+
+/* Cajas contenedoras elásticas internas de música */
+.music-left-col, .music-right-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.music-title-bar, .news-title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+
+.settings-icon, .filter-icon {
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 1em;
+    margin: 1em 0;
+    justify-content: center;
+}
+
+.tab-btn {
+    background: #555;
+    color: white;
+    padding: 0.6em 1.4em; 
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: bold;
+    flex: 1;
+    max-width: 120px;
+    text-align: center;
+}
+
+.tab-btn.active {
+    background: #4a59ff;
+}
+
+.featured-tracks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+}
+
+.music-row-card {
+    display: flex;
+    flex-direction: row;
+    background-color: #4a59ff;
+    width: 100%;
+    overflow: hidden;
+    height: 90px;
+}
+
+.track-cover-wrapper {
+    width: 90px;
+    height: 90px;
+}
+
+.track-cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-row-text {
+    flex: 1;
+    padding-left: 1.2em;
+    display: flex;
+    align-items: center;
+}
+
+.track-row-text span {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+    margin-top: 1.5em;
+}
+
+.music-grid-3col {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.6em;
+    margin-top: 0; /* Pegado orgánico en mobile */
+}
+
+.album-card img {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    object-fit: cover; 
+}
+
+/* Noticias Mobile */
+.news-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    width: 100%;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: row; 
+    background-color: #4a59ff; 
+    width: 100%;
+    overflow: hidden;
+}
+
+.news-image-wrapper {
+    width: 40%; 
+    min-width: 110px;
+}
+
+.news-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-text-content {
+    width: 60%;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    justify-content: flex-start;
+}
+
+.news-text-content h3 {
+    font-size: 1.1em;
+    text-align: left;
+    font-weight: bold;
+}
+
+.news-text-content p {
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #ffffff;
+    text-align: left;
+}
+
+/* Home Tracklist */
+.tracklist-container {
+    margin-top: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.track-row {
+    background: #444;
+    padding: 0.8em;
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.5em;
+    border-radius: 4px;
+}
+
+.add-icon {
+    margin-left: auto; 
+    color: #ffffff;
+}
+
+.music-content-column h3 {
+    margin-bottom: 1.5em; 
+    margin-top: 0.5em;
+    text-align: center;
+}
+
+.artists-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+    width: 100%;
+}
+
+figure {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+figure img {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    width: 130px;
+    object-fit: cover;
+    border: 3px solid #4a59ff;
+}
+
+.textos_aside {
+    margin-top: 0.8em;
+    color: white;
+}
+
+/* Player Fijo */
+.fixed-audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: #757575;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5em;
+    z-index: 999;
+    border-top: 3px solid #4a59ff;
+}
+
+.current-track-info {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.mini-cover {
+    width: 45px;
+    height: 45px;
+    background: #444;
+    border-radius: 4px;
+}
+
+.player-controls {
+    display: flex;
+    gap: 1.5em;
+}
+
+.control-btn {
+    background: transparent;
+    color: white;
+    font-size: 1.4em;
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   3. FORMATO TABLET (PANTALLAS DESDE 768PX HASTA 1199PX)
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+    
+    .dashboard-wrapper {
+        flex-direction: row; 
+        min-height: 100vh;
+        padding-bottom: 0;
+    }
+
+    .icon-menu {
+        display: none;
+    }
+
+    .sidebar-menu nav {
+        display: block !important;
+        background-color: transparent;
+        padding: 0;
+        width: 100%;
+    }
+
+    .sidebar-menu {
+        width: 200px;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding: 2em 1em;
+        z-index: 100;
+    }
+
+    .sidebar-menu ul {
+        flex-direction: column;
+        gap: 1.5em;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    .main-layout {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 1.5em;
+        margin-bottom: 80px;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1em 2em;
+    }
+
+    #user-profile {
+        flex-direction: row;
+        gap: 0;
+    }
+
+    .avatar-user {
+        width: 90px;         
+        height: 90px;
+    }
+
+    .profile-name {
+        margin-left: 15px;
+        font-size: 1.5em;
+    }
+
+    #brand-area {
+        display: flex;
+        flex-direction: column;  
+        align-items: flex-end;   
+        gap: 0.5em;
+        margin-left: auto;       
+        text-align: right;
+    }
+
+    .brand-text {
+        display: inline;
+    }
+
+    .search-box {
+        width: 280px;            
+        max-width: none;
+        margin-top: 0;
+        text-align: left;        
+    }
+
+    main {
+        flex-direction: column;
+        gap: 3em;
+    }
+
+    .tab-btn {
+        padding: 0.8em 2.2em;
+        font-size: 1.1em;
+        max-width: none;
+    }
+
+    .featured-tracks-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 1.5em;
+    }
+
+    .news-feed {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 2em;
+    }
+
+    .news-card {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .artists-showcase {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5em;
+    }
+
+    figure {
+        width: 30%;
+    }
+
+    .music-grid-3col {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.5em;
+    }
+}
+
+/* ==========================================================================
+   4. FORMATO DESKTOP (PANTALLAS GRANDES DESDE 1200PX)
+   ========================================================================== */
+@media screen and (min-width: 1200px) {
+    
+    .sidebar-menu {
+        width: 240px;
+        padding: 3em 2em;
+    }
+
+    .main-layout {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+        padding: 2.5em 4em;
+    }
+
+    .avatar-user {
+        width: 100px; 
+        height: 100px;
+    }
+
+    /* ¡ACTIVACIÓN EXCLUSIVA DESKTOP! Abre las dos columnas internas de contenido */
+    .music-page-main {
+        display: flex;
+        flex-direction: row !important;
+        gap: 4em;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    /* Columna de Título + Categorías + Rectángulos de Solomun/Soda */
+    .music-left-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Fuerza a que los rectángulos destacados se apilen prolijamente uno abajo del otro en esta columna */
+    .music-left-col .featured-tracks-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5em;
+    }
+
+    .music-left-col .filter-tabs {
+        justify-content: flex-start; /* Alineación limpia al borde izquierdo */
+    }
+
+    /* Columna del mosaico de los 6 álbumes (Toma un espacio equilibrado e independiente) */
+    .music-right-col {
+        flex: 1.3;
+        margin-top: 3.5em; /* Compensa la altura del título y categorías de la izquierda */
+    }
+
+    .news-main-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .news-feed {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 2em;
+    }
+
+    .news-card {
+        max-width: 100%;
+    }
+
+    .top-tracks-column {
+        flex: 1; 
+    }
+
+    .music-content-column {
+        flex: 1.4; 
+    }
+
+    .albums-grid, .music-grid-3col {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.5em;
+    }
+}
