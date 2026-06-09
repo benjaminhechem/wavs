@@ -1,25 +1,192 @@
 <!DOCTYPE html>
-<HTML lang="ES">
-    <head>
-        <meta charset="UTF-8">
-        <title>WAVS</title>
-        <link href="css/estilo.css" rel="stylesheet" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    </head>
-    <body>
-        <header>
-            <div id="logowavs">
-            <img src="imagenes/logo.png">
-            </div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WAVS - Shows</title>
+    <link href="css/estilo.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar-menu">
+            <input type="checkbox" id="btn-menu">
+            <label for="btn-menu" class="icon-menu">☰</label>
+            
             <nav>
                 <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="musica.html">Musica</a></li>
-                    <li><a href="noticias.html">Noticias</a></li>
-                    <li><a href="shows.html">Shows</a></li>
-                    <li><a href="aboutwavs.html">About</a></li>
-                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="index.html">WAVS TOP 10</a></li>
+                    <li><a href="musica.html">Music</a></li>
+                    <li><a href="noticias.html">News</a></li>
+                    <li><a href="shows.html" class="active">Shows</a></li>
+                    <li><a href="artist.html">Artist</a></li>
+                    <li><a href="mensajes.html">Messages</a></li>
                 </ul>
             </nav>
-        </header>
-        </HTML>
+        </aside>
+
+        <div class="main-layout">
+            
+            <header>
+                <div id="user-profile">
+                    <img src="imagenes/julianjules.jpg" alt="Avatar Julian Jules" class="avatar-user">
+                    <span class="profile-name">Julian Jules</span>
+                </div>
+                <div id="brand-area">
+                    <span class="brand-text">WAVS</span>
+                    <div class="search-box">Search...</div>
+                </div>
+            </header>
+
+            <main class="shows-page-main">
+                
+                <section class="shows-left-col">
+                    
+                    <article class="main-show-card">
+                        <img src="imagenes/album4.jpg" alt="Main Show">
+                        <div class="main-show-text">
+                            <h3>Peggy Gou @ Printworks</h3>
+                            <p>WAVS considers this the absolute main event of the month. An unforgettable 4-hour set full of unreleased IDs, stunning visuals, and the purest house energy.</p>
+                        </div>
+                    </article>
+
+                    <article class="next-shows-container">
+                        <h2 style="margin-bottom: 0 !important;">NEXT SHOWS</h2>
+                        <h3 style="margin-bottom: 0 !important; color: #c9c9c9;">Tour Dates & Events</h3>
+                        
+                        <div class="calendar-list">
+                            <div class="calendar-row">
+                                <div class="date-box">
+                                    <span>NOV</span>
+                                    <strong>12</strong>
+                                </div>
+                                <div class="show-info-cal">
+                                    <h4>Solomun +1</h4>
+                                    <p>Pacha, Ibiza - Spain</p>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row">
+                                <div class="date-box">
+                                    <span>NOV</span>
+                                    <strong>18</strong>
+                                </div>
+                                <div class="show-info-cal">
+                                    <h4>Tale of Us</h4>
+                                    <p>Printworks, London - UK</p>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row">
+                                <div class="date-box">
+                                    <span>DEC</span>
+                                    <strong>02</strong>
+                                </div>
+                                <div class="show-info-cal">
+                                    <h4>Circo Loco Festival</h4>
+                                    <p>Brooklyn Navy Yard - USA</p>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row">
+                                <div class="date-box">
+                                    <span>DEC</span>
+                                    <strong>15</strong>
+                                </div>
+                                <div class="show-info-cal">
+                                    <h4>Carl Cox Invites</h4>
+                                    <p>Space, Miami - USA</p>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row">
+                                <div class="date-box">
+                                    <span>JAN</span>
+                                    <strong>10</strong>
+                                </div>
+                                <div class="show-info-cal">
+                                    <h4>Amelie Lens</h4>
+                                    <p>Gashouder - Netherlands</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </section>
+
+                <section class="shows-right-col">
+                    <h2 style="margin-bottom: 0 !important;">SHOW REPORTS</h2>
+                    <h3 style="margin-bottom: 0 !important; color: #c9c9c9;">Reviews & Highlights</h3>
+
+                    <div class="shows-list-column">
+                        
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album1.jpg" alt="Show 1"></div>
+                            <div class="show-mini-text">
+                                <h4>Awakenings Opening Night</h4>
+                                <p>A brutal techno marathon that set a new standard for warehouse raves in Europe.</p>
+                            </div>
+                        </div>
+
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album2.jpg" alt="Show 2"></div>
+                            <div class="show-mini-text">
+                                <h4>Keinemusik in Tulum</h4>
+                                <p>The trio brought their iconic cloud and Afro-house beats to the jungles of Mexico.</p>
+                            </div>
+                        </div>
+
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album3.webp" alt="Show 3"></div>
+                            <div class="show-mini-text">
+                                <h4>Defected Croatia 2025</h4>
+                                <p>Sun, sea, and pure house music. Read our full coverage of the ultimate festival.</p>
+                            </div>
+                        </div>
+
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album5.jpg" alt="Show 4"></div>
+                            <div class="show-mini-text">
+                                <h4>Time Warp Festival Review</h4>
+                                <p>30 years of techno history celebrated with mind-bending lasers and relentless BPMs.</p>
+                            </div>
+                        </div>
+
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album6.jpg" alt="Show 5"></div>
+                            <div class="show-mini-text">
+                                <h4>Eric Prydz Hybrid Set</h4>
+                                <p>HOLO continues to evolve, bringing cinematic 3D experiences to the electronic stage.</p>
+                            </div>
+                        </div>
+
+                        <div class="show-mini-card">
+                            <div class="show-mini-img"><img src="imagenes/album4.jpg" alt="Show 6"></div>
+                            <div class="show-mini-text">
+                                <h4>Elrow at Printworks</h4>
+                                <p>An explosion of confetti, inflatable toys, and non-stop tech house beats.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="fixed-audio-player">
+        <div class="current-track-info">
+            <img src="imagenes/album1.jpg" alt="Track Cover" class="mini-cover">
+            <span>BLA BLA BLA - J. Jones</span>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn">⏮</button>
+            <button class="control-btn play-main">▶</button>
+            <button class="control-btn">⏭</button>
+        </div>
+    </footer>
+
+</body>
+</html>

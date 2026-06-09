@@ -1,25 +1,242 @@
 <!DOCTYPE html>
-<HTML lang="ES">
-    <head>
-        <meta charset="UTF-8">
-        <title>WAVS</title>
-        <link href="css/estilo.css" rel="stylesheet" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    </head>
-    <body>
-        <header>
-            <div id="logowavs">
-            <img src="imagenes/logo.png">
-            </div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WAVS - Messages</title>
+    <link href="css/estilo.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar-menu">
+            <input type="checkbox" id="btn-menu">
+            <label for="btn-menu" class="icon-menu">☰</label>
             <nav>
                 <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="musica.html">Musica</a></li>
-                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="index.html">WAVS TOP 10</a></li>
+                    <li><a href="musica.html">Music</a></li>
+                    <li><a href="noticias.html">News</a></li>
                     <li><a href="shows.html">Shows</a></li>
-                    <li><a href="aboutwavs.html">About</a></li>
-                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="artist.html">Artist</a></li>
+                    <li><a href="mensajes.html" class="active">Messages</a></li>
                 </ul>
             </nav>
-        </header>
-        </HTML>
+        </aside>
+
+        <div class="main-layout">
+            
+            <header>
+                <div id="user-profile">
+                    <img src="imagenes/julianjules.jpg" alt="Avatar" class="avatar-user">
+                    <span class="profile-name">Julian Jules</span>
+                </div>
+                <div id="brand-area">
+                    <span class="brand-text">WAVS</span>
+                    <div class="search-box">Search...</div>
+                </div>
+            </header>
+
+            <main class="messages-page-main">
+                
+                <div class="msg-split-layout">
+                    
+                    <div class="msg-left-col">
+                        
+                        <div class="msg-top-bar">
+                            <h2>Messages</h2>
+                            <span class="msg-filter-icon">⚲</span> 
+                        </div>
+
+                        <div class="msg-search-box">
+                            <input type="text" placeholder="Buscar...">
+                        </div>
+
+                        <div class="chat-list-container">
+                            
+                            <div class="chat-row-msg active" data-name="Benjamín Hechem" data-avatar="imagenes/album4.jpg">
+                                <img src="imagenes/album4.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Benjamín Hechem</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot active"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Marcos Tessey" data-avatar="imagenes/album5.jpg">
+                                <img src="imagenes/album5.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Marcos Tessey</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot active"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Ignacio Alonso" data-avatar="imagenes/album6.jpg">
+                                <img src="imagenes/album6.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Ignacio Alonso</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot active"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Solomun" data-avatar="imagenes/solomun.jpg">
+                                <img src="imagenes/solomun.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Solomun</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Peggy Gou" data-avatar="imagenes/album1.jpg">
+                                <img src="imagenes/album1.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Peggy Gou</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Carl Cox" data-avatar="imagenes/album2.jpg">
+                                <img src="imagenes/album2.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Carl Cox</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Amelie Lens" data-avatar="imagenes/album3.webp">
+                                <img src="imagenes/album3.webp" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Amelie Lens</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Fisher" data-avatar="imagenes/album4.jpg">
+                                <img src="imagenes/album4.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Fisher</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Charlotte de Witte" data-avatar="imagenes/album5.jpg">
+                                <img src="imagenes/album5.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Charlotte de Witte</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Fred again.." data-avatar="imagenes/album6.jpg">
+                                <img src="imagenes/album6.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Fred again..</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Jamie Jones" data-avatar="imagenes/jamiejones.jpg">
+                                <img src="imagenes/jamiejones.jpg" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Jamie Jones</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-row-msg" data-name="Nina Kraviz" data-avatar="imagenes/ninakraviz">
+                                <img src="imagenes/ninakraviz" class="chat-avatar-msg" alt="Avatar">
+                                <span class="chat-name-msg">Nina Kraviz</span>
+                                <div class="chat-meta">
+                                    <div class="unread-dot"></div>
+                                    <span class="chat-options">•••</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="chat-detail-column desktop-only">
+                        
+                        <div class="chat-window-header">
+                            <img id="active-chat-avatar" src="imagenes/album4.jpg" class="chat-avatar-msg" alt="Avatar">
+                            <span id="active-chat-name" class="chat-name-msg">Benjamín Hechem</span>
+                        </div>
+
+                        <div class="chat-window-messages">
+                            <div class="chat-bubble bubble-received">
+                                ¡Hola Julián! ¿Escuchaste el set nuevo de Solomun? Está increíble.
+                            </div>
+                            <div class="chat-bubble bubble-sent">
+                                ¡Amigo! Sí, lo escuché hoy a la mañana. La transición en el minuto 45 es una locura total.
+                            </div>
+                            <div class="chat-bubble bubble-received">
+                                Totalmente. Tenemos que conseguir entradas para cuando venga a Barcelona.
+                            </div>
+                        </div>
+
+                        <div class="chat-window-input">
+                            <input type="text" class="chat-input-field" placeholder="Escribe un mensaje...">
+                            <button class="chat-send-btn">Enviar</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="fixed-audio-player">
+        <div class="current-track-info">
+            <img src="imagenes/album1.jpg" alt="Track Cover" class="mini-cover">
+            <div class="track-text">
+                <span style="font-weight: bold;">BLA BLA BLA - J. Jones</span>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn desktop-only">⏮</button>
+            <button class="control-btn">▶</button>
+            <button class="control-btn desktop-only">⏭</button>
+        </div>
+    </footer>
+
+    <script>
+        const chatRows = document.querySelectorAll('.chat-row-msg');
+        const activeName = document.getElementById('active-chat-name');
+        const activeAvatar = document.getElementById('active-chat-avatar');
+        
+        chatRows.forEach(row => {
+            row.addEventListener('click', () => {
+                // Remover clase active de todos y ponérsela al clickeado
+                chatRows.forEach(r => r.classList.remove('active'));
+                row.classList.add('active');
+
+                // Si tiene el puntito rojo, se lo sacamos porque ya lo "leímos"
+                const unreadDot = row.querySelector('.unread-dot');
+                if(unreadDot) unreadDot.classList.remove('active');
+
+                // Cambiar info del Header derecho
+                const newName = row.getAttribute('data-name');
+                const newAvatar = row.getAttribute('data-avatar');
+
+                if(activeName && activeAvatar) {
+                    activeName.textContent = newName;
+                    activeAvatar.src = newAvatar;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

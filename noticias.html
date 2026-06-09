@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>WAVS - Noticias</title>
+    <title>WAVS - News</title>
     <link href="css/estilo.css" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 </head>
@@ -16,12 +16,12 @@
             
             <nav>
                 <ul>
-                    <li><a href="index.html">TOP 10</a></li>
+                    <li><a href="index.html">WAVS TOP 10</a></li>
                     <li><a href="musica.html">Music</a></li>
-                    <li><a href="noticias.html" class="active">Noticias</a></li>
+                    <li><a href="noticias.html" class="active">News</a></li>
                     <li><a href="shows.html">Shows</a></li>
-                    <li><a href="aboutwavs.html">About</a></li>
-                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="artist.html">Artist</a></li>
+                    <li><a href="mensajes.html">Messages</a></li>
                 </ul>
             </nav>
         </aside>
@@ -35,48 +35,85 @@
                 </div>
                 <div id="brand-area">
                     <span class="brand-text">WAVS</span>
-                    <div class="search-box">Buscar...</div>
+                    <div class="search-box">Search...</div>
                 </div>
             </header>
 
             <main class="news-main-container">
-                
-                <div class="news-title-bar">
-                    <h2>Noticias</h2>
-                    <span class="filter-icon"></span>
-                </div>
+                <h2>LATEST NEWS</h2>
 
-                <div class="news-feed">
+                <div class="news-split-layout">
                     
-                    <article class="news-card">
-                        <div class="news-image-wrapper">
-                            <img src="imagenes/solomun.jpg" alt="Solomun Original Master">
-                        </div>
-                        <div class="news-text-content">
-                            <h3>Solomun</h3>
-                            <p>Solomun confirma su residencia extendida en Ibiza para el verano 2026. El líder de Diynamic promete sesiones...</p>
-                        </div>
-                    </article>
+                    <div class="news-left-wrap">
+                        
+                        <h3 style="margin-bottom: 0.5em !important; color: #c9c9c9;">Stay updated</h3>
+                        
+                        <div class="news-list-column">
+                            
+                            <div class="news-mini-card" data-img="imagenes/album1.jpg" data-title="Tomorrowland 2026 Lineup" data-fulltext="The ultimate electronic music festival reveals its stellar phase 1 lineup featuring legendary headliners and underground icons. This year's edition promises ground-breaking stage designs, expanded areas, and extended sets from your favorite artists.">
+                                <div class="news-mini-img"><img src="imagenes/album1.jpg" alt="News 1"></div>
+                                <div class="news-mini-text">
+                                    <h4>Tomorrowland 2026 Lineup</h4>
+                                    <p>The ultimate electronic music festival reveals its stellar phase 1 lineup...</p>
+                                </div>
+                            </div>
 
-                    <article class="news-card">
-                        <div class="news-image-wrapper">
-                            <img src="imagenes/jamiejones.jpg" alt="Circo Loco - Jamie Jones">
-                        </div>
-                        <div class="news-text-content">
-                            <h3>Jamie Jones</h3>
-                            <p>Jamie Jones expande su concepto "Paradise" con una nueva gira global. El DJ galés llevará su característico groove...</p>
-                        </div>
-                    </article>
+                            <div class="news-mini-card" data-img="imagenes/album2.jpg" data-title="New Gear: DJM-Next Gen" data-fulltext="Pioneer DJ announces their latest club-standard mixer with advanced stem separation controls and AI hybrid multi-effects. The industry is already calling it a game-changer for live performances and studio mixes alike.">
+                                <div class="news-mini-img"><img src="imagenes/album2.jpg" alt="News 2"></div>
+                                <div class="news-mini-text">
+                                    <h4>New Gear: DJM-Next Gen</h4>
+                                    <p>Pioneer DJ announces their latest club-standard mixer with advanced stem...</p>
+                                </div>
+                            </div>
 
-                    <article class="news-card">
-                        <div class="news-image-wrapper">
-                            <img src="imagenes/argy.jpg" alt="Argy Album Afterlife">
+                            <div class="news-mini-card" data-img="imagenes/album3.webp" data-title="Solomun World Tour" data-fulltext="The Diynamic label boss extends his summer residency concept into an international arena tour across Latin America and Asia. Prepare for 10-hour marathon sets that will test the endurance of even the most hardcore techno fans.">
+                                <div class="news-mini-img"><img src="imagenes/album3.webp" alt="News 3"></div>
+                                <div class="news-mini-text">
+                                    <h4>Solomun World Tour</h4>
+                                    <p>The Diynamic label boss extends his summer residency concept into...</p>
+                                </div>
+                            </div>
+
+                            <div class="news-mini-card" data-img="imagenes/album4.jpg" data-title="The Rise of Melodic Techno" data-fulltext="An in-depth analysis of how melodic soundscapes conquered global dancefloors and streaming charts over the last decade. Labels like Afterlife and Innervisions have completely reshaped what people expect from peak-time electronic music.">
+                                <div class="news-mini-img"><img src="imagenes/album4.jpg" alt="News 4"></div>
+                                <div class="news-mini-text">
+                                    <h4>The Rise of Melodic Techno</h4>
+                                    <p>An in-depth analysis of how melodic soundscapes conquered global dancefloors...</p>
+                                </div>
+                            </div>
+
+                            <div class="news-mini-card" data-img="imagenes/album5.jpg" data-title="Ibiza Season Closing" data-fulltext="As summer draws to a close, the White Isle prepares for its most explosive closing parties yet. Read our full guide on where to go, who to see, and how to survive the final week of clubbing paradise.">
+                                <div class="news-mini-img"><img src="imagenes/album5.jpg" alt="News 5"></div>
+                                <div class="news-mini-text">
+                                    <h4>Ibiza Season Closing</h4>
+                                    <p>As summer draws to a close, the White Isle prepares for its most explosive...</p>
+                                </div>
+                            </div>
+
+                            <div class="news-mini-card" data-img="imagenes/album6.jpg" data-title="AI in Music Production" data-fulltext="Producers are increasingly turning to Artificial Intelligence to generate vocal hooks, separate stems, and even master their tracks. Is this the death of traditional producing, or the birth of a new golden era?">
+                                <div class="news-mini-img"><img src="imagenes/album6.jpg" alt="News 6"></div>
+                                <div class="news-mini-text">
+                                    <h4>AI in Music Production</h4>
+                                    <p>Producers are increasingly turning to Artificial Intelligence to generate...</p>
+                                </div>
+                            </div>
+
+                            <div class="news-mini-card" data-img="imagenes/album1.jpg" data-title="Underground Vinyl Revival" data-fulltext="Collectors are driving a massive resurgence in vinyl pressing across the underground house and techno scene. Many exclusive white-label tracks are fetching astronomical prices on the secondary market as DJs switch back to analog mixing.">
+                                <div class="news-mini-img"><img src="imagenes/album1.jpg" alt="News 7"></div>
+                                <div class="news-mini-text">
+                                    <h4>Underground Vinyl Revival</h4>
+                                    <p>Collectors are driving a massive resurgence in vinyl pressing across the...</p>
+                                </div>
+                            </div>
+
                         </div>
-                        <div class="news-text-content">
-                            <h3>Argy</h3>
-                            <p>Argy anuncia su regreso al estudio para un nuevo álbum con Afterlife. El artista griego presentará un concepto...</p>
-                        </div>
-                    </article>
+                    </div>
+
+                    <div class="news-detail-column desktop-only">
+                        <img id="detail-news-img" src="imagenes/album1.jpg" alt="News Detail">
+                        <h2 id="detail-news-title">Tomorrowland 2026 Lineup</h2>
+                        <p id="detail-news-text">The ultimate electronic music festival reveals its stellar phase 1 lineup featuring legendary headliners and underground icons. This year's edition promises ground-breaking stage designs, expanded areas, and extended sets from your favorite artists.</p>
+                    </div>
 
                 </div>
 
@@ -86,7 +123,7 @@
 
     <footer class="fixed-audio-player">
         <div class="current-track-info">
-            <div class="mini-cover"></div>
+            <img src="imagenes/album1.jpg" alt="Track Cover" class="mini-cover">
             <span>BLA BLA BLA - J. Jones</span>
         </div>
         <div class="player-controls">
@@ -96,5 +133,23 @@
         </div>
     </footer>
 
+    <script>
+        const newsCards = document.querySelectorAll('.news-mini-card');
+        const detailImg = document.getElementById('detail-news-img');
+        const detailTitle = document.getElementById('detail-news-title');
+        const detailText = document.getElementById('detail-news-text');
+
+        newsCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const imgSrc = card.getAttribute('data-img');
+                const titleText = card.getAttribute('data-title');
+                const fullText = card.getAttribute('data-fulltext');
+
+                detailImg.src = imgSrc;
+                detailTitle.textContent = titleText;
+                detailText.textContent = fullText;
+            });
+        });
+    </script>
 </body>
 </html>

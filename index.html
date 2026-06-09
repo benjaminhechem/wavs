@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>WAVS</title>
@@ -20,7 +20,7 @@
                     <li><a href="musica.html">Music</a></li>
                     <li><a href="noticias.html">News</a></li>
                     <li><a href="shows.html">Shows</a></li>
-                    <li><a href="aboutwavs.html">About</a></li>
+                    <li><a href="artist.html">Artist</a></li>
                     <li><a href="mensajes.html">Messages</a></li>
                 </ul>
             </nav>
@@ -35,7 +35,7 @@
                 </div>
                 <div id="brand-area">
                     <span class="brand-text">WAVS</span>
-                    <div class="search-box">Buscar...</div>
+                    <div class="search-box">Search...</div>
                 </div>
             </header>
 
@@ -45,17 +45,52 @@
                     <h2>TOP 10 OF THE DAY</h2>
                     <h3>Listen now</h3>
                     
-                    <div class="tracklist-container">
-                        <div class="track-row"><span>1.</span> Solomun - GOOD <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>2.</span> Circo Loco - Be mine <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>3.</span> 20 or 26 - Nina Kravitz <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>4.</span> Crazy - Loop <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>5.</span> Low your self - Onzimiss <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>6.</span> Classic Jams - 11 <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>7.</span> Patience - Cry <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>8.</span> Life with you - &ME <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>9.</span> Closer - Jhon B <span class="add-icon">+</span></div>
-                        <div class="track-row"><span>10.</span> Lost in me - Go HOME <span class="add-icon">+</span></div>
+                    <div class="top10-layout">
+                        
+                        <div class="tracklist-container">
+                            <div class="track-row" data-cover="imagenes/album1.jpg" data-artist="Solomun" data-track="GOOD" data-label="Diynamic" data-year="2023" data-genre="Melodic Techno"><span>1.</span> Solomun - GOOD <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album2.jpg" data-artist="Circo Loco" data-track="Be mine" data-label="Keinemusik" data-year="2024" data-genre="Tech House"><span>2.</span> Circo Loco - Be mine <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album3.webp" data-artist="Nina Kravitz" data-track="20 or 26" data-label="Trip" data-year="2023" data-genre="Acid Techno"><span>3.</span> 20 or 26 - Nina Kravitz <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album4.jpg" data-artist="Loop" data-track="Crazy" data-label="Defected" data-year="2022" data-genre="Deep House"><span>4.</span> Crazy - Loop <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album5.jpg" data-artist="Onzimiss" data-track="Low your self" data-label="Afterlife" data-year="2024" data-genre="Melodic Techno"><span>5.</span> Low your self - Onzimiss <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album6.jpg" data-artist="Classic Jams" data-track="11" data-label="Drumcode" data-year="2021" data-genre="Peak Time Techno"><span>6.</span> Classic Jams - 11 <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album1.jpg" data-artist="Cry" data-track="Patience" data-label="Innervisions" data-year="2023" data-genre="Afro House"><span>7.</span> Patience - Cry <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album2.jpg" data-artist="&ME" data-track="Life with you" data-label="Keinemusik" data-year="2024" data-genre="Afro House"><span>8.</span> Life with you - &ME <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album3.webp" data-artist="Jhon B" data-track="Closer" data-label="Kompakt" data-year="2022" data-genre="Techno"><span>9.</span> Closer - Jhon B <span class="add-icon">+</span></div>
+                            <div class="track-row" data-cover="imagenes/album4.jpg" data-artist="Go HOME" data-track="Lost in me" data-label="Anjunadeep" data-year="2023" data-genre="Progressive House"><span>10.</span> Lost in me - Go HOME <span class="add-icon">+</span></div>
+                        </div>
+
+                        <div class="track-preview-box">
+                            <img src="imagenes/album1.jpg" id="preview-img" alt="Track Cover">
+                            
+                            <div class="preview-info">
+                                <h4 id="preview-track">GOOD</h4>
+                                <p id="preview-artist">Solomun</p>
+                            </div>
+
+                            <div class="preview-details">
+                                <p>Label: <strong id="preview-label">Diynamic</strong></p>
+                                <p>Year: <strong id="preview-year">2023</strong></p>
+                                <p>Genre: <strong id="preview-genre">Melodic Techno</strong></p>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <h2>NEW RELEASES</h2>
+                    <div class="albums-grid-4col">
+                        <div class="album-card">
+                            <img src="imagenes/album1.jpg" alt="Portada album1">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album2.jpg" alt="Portada album2">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album3.webp" alt="Portada album3">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album4.jpg" alt="Portada album4">
+                        </div>
                     </div>
                 </section>
 
@@ -63,7 +98,7 @@
                     <h2>Music</h2>
                     
                     <div class="filter-tabs">
-                        <button class="tab-btn active">Playlists</button>
+                        <button class="tab-btn">Playlists</button>
                         <button class="tab-btn">Podcast</button>
                         <button class="tab-btn">Radio</button>
                     </div>
@@ -72,44 +107,39 @@
 
                     <article class="artists-showcase">
                         <figure>
-                            <img src="imagenes/solomun.jpg" alt="foto de solomun">
+                            <img src="imagenes/solomun.jpg" alt="Solomun">
                             <p class="textos_aside">Solomun - GOOD</p>
                         </figure>
                         <figure>
-                            <img src="imagenes/jamiejones.jpg" alt="jamiejones">
+                            <img src="imagenes/jamiejones.jpg" alt="Jamie Jones">
                             <p class="textos_aside">Circo Loco - Be mine</p>
                         </figure>
                         <figure>
-                            <img src="imagenes/ninakraviz" alt="ninakraviz">
+                            <img src="imagenes/ninakraviz" alt="Nina Kraviz">
                             <p class="textos_aside">Nina Kraviz - Techno</p>
                         </figure>
                     </article>
 
                     <div class="albums-grid">
-    <div class="album-card">
-        <img src="imagenes/album1.jpg" alt="Portada album1">
-    </div>
-    
-    <div class="album-card">
-        <img src="imagenes/album2.jpg" alt="Portada album2">
-    </div>
-    
-    <div class="album-card">
-        <img src="imagenes/album3.webp" alt="Portada album3">
-    </div>
-    
-    <div class="album-card">
-        <img src="imagenes/album4.jpg" alt="Portada album4">
-    </div>
-    
-    <div class="album-card">
-        <img src="imagenes/album5.jpg" alt="Portada album5">
-    </div>
-    
-    <div class="album-card">
-        <img src="imagenes/album6.jpg" alt="Portada album6">
-    </div>
-</div>
+                        <div class="album-card">
+                            <img src="imagenes/album1.jpg" alt="Portada album1">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album2.jpg" alt="Portada album2">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album3.webp" alt="Portada album3">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album4.jpg" alt="Portada album4">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album5.jpg" alt="Portada album5">
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album6.jpg" alt="Portada album6">
+                        </div>
+                    </div>
                 </section>
             </main>
         </div>
@@ -117,7 +147,7 @@
 
     <footer class="fixed-audio-player">
         <div class="current-track-info">
-            <div class="mini-cover"></div>
+            <img src="imagenes/album1.jpg" alt="Track Cover" class="mini-cover">
             <span>BLA BLA BLA - J. Jones</span>
         </div>
         <div class="player-controls">
@@ -127,5 +157,32 @@
         </div>
     </footer>
 
+    <script>
+        const trackRows = document.querySelectorAll('.track-row');
+        const previewImg = document.getElementById('preview-img');
+        const previewArtist = document.getElementById('preview-artist');
+        const previewTrack = document.getElementById('preview-track');
+        const previewLabel = document.getElementById('preview-label');
+        const previewYear = document.getElementById('preview-year');
+        const previewGenre = document.getElementById('preview-genre');
+
+        trackRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const cover = row.getAttribute('data-cover');
+                const artist = row.getAttribute('data-artist');
+                const track = row.getAttribute('data-track');
+                const label = row.getAttribute('data-label');
+                const year = row.getAttribute('data-year');
+                const genre = row.getAttribute('data-genre');
+
+                previewImg.src = cover;
+                previewArtist.textContent = artist;
+                previewTrack.textContent = track;
+                previewLabel.textContent = label;
+                previewYear.textContent = year;
+                previewGenre.textContent = genre;
+            });
+        });
+    </script>
 </body>
 </html>

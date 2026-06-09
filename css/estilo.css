@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Noto+Sans+Cham:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=Noto+Sans+Cham:wght@100..900&display=swap');
 
 /* ==========================================================================
    1. RESET TOTAL Y REGLAS GLOBALES
@@ -22,589 +22,710 @@ img{
     display: block;
 }
 
+/* Normalización estricta de títulos para evitar desfases */
 h1, h2, h3 {
     font-family: "Noto Sans Cham", sans-serif;
     color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
 }
 
 /* ==========================================================================
-   2. FORMATO MOBILE (CELULARES: 0PX A 767PX)
+   2. FORMATO MOBILE EXCLUSIVO PARA CELULARES (0PX A 767PX)
    ========================================================================== */
-.dashboard-wrapper {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding-bottom: 90px;
+@media screen and (max-width: 767px) {
+    .dashboard-wrapper { display: flex; flex-direction: column; width: 100%; padding-bottom: 90px; }
+    #btn-menu { display: none; }
+    .icon-menu { display: block; color: white; font-size: 2em; background-color: #4a59ff; padding: 0.3em 0.6em; text-align: left; cursor: pointer; width: max-content; }
+    .sidebar-menu { width: 100%; background-color: #4a59ff; position: relative; }
+    .sidebar-menu nav { display: none; background-color: #4a59ff; padding: 1em; width: 100%; position: absolute; top: 100%; left: 0; z-index: 1000; border-bottom: 4px solid #363636; }
+    #btn-menu:checked ~ nav { display: block; }
+    .sidebar-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1em; justify-content: flex-start; align-items: flex-start; padding-left: 1.5em; }
+    .sidebar-menu a { color: #ffffff; text-decoration: none; font-size: 1.1em; font-weight: bold; }
+    .main-layout { width: 100%; padding: 1em; }
+    header { background-color: #363636; padding: 1em; display: flex; flex-direction: column; gap: 1em; align-items: center; margin-bottom: 1.5em; }
+    #user-profile { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+    .avatar-user { border-radius: 50%; width: 70px; height: 70px; object-fit: cover; }
+    .profile-name { font-size: 1.3em; white-space: nowrap; }
+    #brand-area { text-align: center; display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .brand-text { font-size: 1.8em; font-weight: bold; color: #4a59ff; display: block; }
+    .search-box { background: #4a59ff; color: white; padding: 0.6em 1em; border-radius: 4px; font-size: 0.9em; margin-top: 10px; text-align: left; width: 100%; max-width: 100%; }
+    main { display: flex; flex-direction: column; gap: 2.5em; }
+
+    /* Clases Compartidas */
+    .tracklist-container { margin-top: 1em; display: flex; flex-direction: column; gap: 0.5em; }
+    .track-row { background: #444; padding: 0.8em; display: flex; justify-content: flex-start; gap: 0.5em; border-radius: 4px; width: 100%; align-items: center;}
+    .add-icon { margin-left: auto !important; color: #ffffff; }
+    .track-preview-box { display: none; }
+    .top10-layout { display: flex; flex-direction: column; }
+    .music-content-column h3 { margin-bottom: 1.5em; margin-top: 0.5em; text-align: center; }
+    .artists-showcase { display: flex; flex-direction: column; align-items: center; gap: 2em; width: 100%; }
+    figure { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    figure img { border-radius: 50%; aspect-ratio: 1; width: 130px; object-fit: cover; border: 3px solid #4a59ff; }
+    .textos_aside { margin-top: 0.8em; color: white; }
+    .albums-grid, .albums-grid-4col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; margin-top: 1.5em; }
+    .album-card img { aspect-ratio: 1; border-radius: 4px; object-fit: cover; }
+    .album-info { text-align: center; margin-top: 0.5em; }
+    .album-info h4 { font-size: 1.1em; margin-bottom: 0.1em; }
+    .album-info p { font-size: 0.9em; color: #4a59ff; font-weight: bold; }
+    .mini-artists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-top: 0.8em; margin-bottom: 1.5em; }
+    .artist-circle { display: flex; flex-direction: column; align-items: center; gap: 0.4em; text-align: center; }
+    .artist-circle img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #4a59ff; }
+    .artist-circle span { font-size: 0.85em; font-weight: bold; }
+    .filter-tabs { display: flex; gap: 0.5em; margin-top: 0.8em; margin-bottom: 1.5em; width: 100%; justify-content: space-between; flex-wrap: wrap; }
+    .tab-btn { background: #555; color: white; padding: 0.8em 0.5em; border-radius: 4px; font-size: 0.9em; font-weight: bold; flex: 1; max-width: none; text-align: center; }
+    .desktop-only { display: none !important; }
+    .featured-tracks-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; width: 100%; }
+    .music-row-card { display: flex; flex-direction: column; background-color: transparent; width: 100%; height: auto; align-items: center; }
+    .track-cover-wrapper { width: 100%; height: auto; }
+    .track-cover-wrapper img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; }
+    .track-row-text { padding-left: 0; margin-top: 0.5em; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; text-align: center; }
+    .track-row-text h4 { font-size: 1.1em; margin-bottom: 0.1em; color: #ffffff; }
+    .track-row-text p { font-size: 0.9em; color: #4a59ff; font-weight: bold; margin: 0; }
+
+    /* Noticias y Shows Mobile */
+    .news-left-wrap, .shows-right-col { display: flex; flex-direction: column; }
+    .news-split-layout, .shows-page-main { display: flex; flex-direction: column; gap: 1em; }
+    .news-list-column, .shows-list-column { display: flex; flex-direction: column; gap: 1em; margin-top: 1em; }
+    .news-mini-card, .show-mini-card { display: flex; background: #4a59ff; border-radius: 6px; overflow: hidden; }
+    .news-mini-img, .show-mini-img { width: 110px; flex-shrink: 0; }
+    .news-mini-img img, .show-mini-img img { width: 100%; height: 100%; object-fit: cover; }
+    .news-mini-text, .show-mini-text { padding: 1em; display: flex; flex-direction: column; justify-content: center; }
+    .news-mini-text h4, .show-mini-text h4 { font-size: 1.1em; margin-bottom: 0.3em; color: white; }
+    .news-mini-text p, .show-mini-text p { font-size: 0.85em; color: #e2e8f0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .shows-left-col { display: flex; flex-direction: column; gap: 1.5em; }
+    .main-show-card { display: flex; flex-direction: column; background: #2a2b36; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
+    .main-show-card img { width: 100%; height: 200px; object-fit: cover; }
+    .main-show-text { padding: 1em; }
+    .main-show-text h3 { font-size: 1.4em; color: #4a59ff; margin-bottom: 0.3em !important; }
+    .main-show-text p { font-size: 0.9em; color: #c9c9c9; line-height: 1.4; }
+    .next-shows-container { background: #2a2b36; border-radius: 8px; padding: 1em; border: 1px solid #444; }
+    .calendar-list { display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em; }
+    .calendar-row { display: flex; align-items: center; background: #363636; padding: 0.6em; border-radius: 6px; gap: 1em; }
+    .date-box { background: #4a59ff; color: white; text-align: center; padding: 0.4em 0.6em; border-radius: 4px; min-width: 55px; }
+    .date-box span { display: block; font-size: 0.75em; text-transform: uppercase; font-weight: bold; }
+    .date-box strong { display: block; font-size: 1.2em; line-height: 1; }
+    .show-info-cal { flex-grow: 1; }
+    .show-info-cal h4 { font-size: 1em; margin-bottom: 0.1em; color: #fff; }
+    .show-info-cal p { font-size: 0.85em; color: #b0b0b0; margin: 0; }
+
+    /* === ARTISTA NUEVO MOBILE === */
+    .artist-body #user-profile { display: none !important; }
+    .artist-profile-main { display: flex; flex-direction: column; gap: 1.5em; }
+    .artist-left-col, .artist-right-col { display: flex; flex-direction: column; gap: 1.5em; }
+    .artist-header-left { display: flex; align-items: center; gap: 1em; }
+    .artist-round-img { width: 100px; height: 100px; border-radius: 50%; aspect-ratio: 1/1; object-fit: cover; border: 3px solid #4a59ff; }
+    .artist-header-left h2 { font-size: 1.8em; }
+    .artist-about-blue { background-color: #4a59ff; border-radius: 8px; padding: 1.2em; color: white; }
+    .artist-about-blue h3 { margin-bottom: 0.5em !important; font-size: 1.1em; color: #fff;}
+    .artist-about-blue p { font-size: 0.9em; line-height: 1.4; }
+    .artist-top-tracks { display: flex; flex-direction: column; gap: 0.5em; }
+    .artist-top-tracks .track-row img { width: 40px; height: 40px; border-radius: 4px; margin: 0 10px; }
+    .track-row-details { display: flex; flex-direction: column; flex-grow: 1; }
+    .track-row-details span { font-size: 0.8em; color: #c9c9c9; font-weight: normal; }
+    .artist-albums-showcase { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+    .album-showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8em; }
+    .album-showcase-grid img { width: 100%; aspect-ratio: 1/1; border-radius: 4px; object-fit: cover; }
+    .artist-feed-quarter { display: flex; flex-direction: column; gap: 1em; }
+    .ig-feed-grid-small { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; }
+    .ig-feed-grid-small img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; }
+    .artist-news-section { display: flex; flex-direction: column; gap: 1em; }
+    .artist-news-list { display: flex; flex-direction: column; gap: 1em; }
+
+    /* === MENSAJES MOBILE === */
+    .msg-split-layout { display: flex; flex-direction: column; }
+    .msg-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1em; }
+    .msg-top-bar h2 { font-size: 2.2em; margin: 0 !important; }
+    .msg-filter-icon { font-size: 1.8em; cursor: pointer; color: #c9c9c9; }
+    .msg-search-box { background: #4a59ff; color: white; padding: 0.8em 1em; border-radius: 4px; margin-bottom: 1.5em; display: flex; align-items: center; }
+    .msg-search-box input { background: transparent; border: none; color: white; outline: none; font-size: 1.1em; width: 100%; }
+    .msg-search-box input::placeholder { color: #e2e8f0; }
+    
+    .chat-list-container { display: flex; flex-direction: column; gap: 0.5em; }
+    .chat-row-msg { display: flex; align-items: center; background: #4a59ff; padding: 0.8em 1em; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+    .chat-avatar-msg { width: 50px; height: 50px; border-radius: 50%; background: #ccc; margin-right: 1em; flex-shrink: 0; object-fit: cover; border: 2px solid transparent;}
+    .chat-name-msg { flex-grow: 1; font-size: 1.2em; color: white; }
+    .chat-meta { display: flex; align-items: center; gap: 0.8em; }
+    .unread-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff6b6b; display: none; }
+    .unread-dot.active { display: block; }
+    .chat-options { font-size: 1.5em; color: #1a1a1a; letter-spacing: 1px; font-weight: bold; }
+    .chat-detail-column { display: none; }
 }
 
-#btn-menu {
-    display: none;
-}
-
-.icon-menu {
-    display: block;
-    color: white;
-    font-size: 2em;
-    background-color: #4a59ff;
-    padding: 0.3em;
-    text-align: center;
-    cursor: pointer;
-    width: 100%;
-}
-
-.sidebar-menu {
-    width: 100%;
-    background-color: #4a59ff;
-}
-
-.sidebar-menu nav {
-    display: none;
-    background-color: #4a59ff;
-    padding: 1em;
-    width: 100%;
-}
-
-#btn-menu:checked ~ nav {
-    display: block;
-}
-
-.sidebar-menu ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    justify-content: center;
-    align-items: center;
-}
-
-.sidebar-menu a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1.1em;
-    font-weight: bold;
-}
-
-.main-layout {
-    width: 100%;
-    padding: 1em;
-}
-
-header {
-    background-color: #363636;
-    padding: 1em;
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    align-items: center;
-    margin-bottom: 1.5em;
-}
-
-#user-profile{
-    display: flex;
-    flex-direction: column; 
-    align-items: center;
-    gap: 0.5em;
-}
-
-.avatar-user {
-    border-radius: 50%;
-    width: 70px;         
-    height: 70px;        
-    object-fit: cover;
-}
-
-.profile-name {
-    font-size: 1.3em;
-}
-
-#brand-area {
-    text-align: center;
-}
-
-.brand-text {
-    font-size: 1.8em;
-    font-weight: bold;
-    color: #4a59ff;
-    display: block;
-}
-
-.search-box {
-    background: #4a59ff; 
-    color: white;
-    padding: 0.6em 1em;
-    border-radius: 4px;
-    font-size: 0.9em;
-    margin-top: 10px;
-    text-align: left;
-    width: 100%;        
-    max-width: 100%;   
-}
-
-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5em;
-}
-
-/* Cajas contenedoras elásticas internas de música */
-.music-left-col, .music-right-col {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.music-title-bar, .news-title-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5em;
-}
-
-.settings-icon, .filter-icon {
-    font-size: 1.5em;
-    cursor: pointer;
-}
-
-.filter-tabs {
-    display: flex;
-    gap: 1em;
-    margin: 1em 0;
-    justify-content: center;
-}
-
-.tab-btn {
-    background: #555;
-    color: white;
-    padding: 0.6em 1.4em; 
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.95em;
-    font-weight: bold;
-    flex: 1;
-    max-width: 120px;
-    text-align: center;
-}
-
-.tab-btn.active {
-    background: #4a59ff;
-}
-
-.featured-tracks-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    width: 100%;
-}
-
-.music-row-card {
-    display: flex;
-    flex-direction: row;
-    background-color: #4a59ff;
-    width: 100%;
-    overflow: hidden;
-    height: 90px;
-}
-
-.track-cover-wrapper {
-    width: 90px;
-    height: 90px;
-}
-
-.track-cover-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.track-row-text {
-    flex: 1;
-    padding-left: 1.2em;
-    display: flex;
-    align-items: center;
-}
-
-.track-row-text span {
-    font-size: 1.3em;
-    font-weight: bold;
-    color: #ffffff;
-}
-
-.albums-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1em;
-    margin-top: 1.5em;
-}
-
-.music-grid-3col {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 0.6em;
-    margin-top: 0; /* Pegado orgánico en mobile */
-}
-
-.album-card img {
-    aspect-ratio: 1;
-    border-radius: 4px;
-    object-fit: cover; 
-}
-
-/* Noticias Mobile */
-.news-feed {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    width: 100%;
-}
-
-.news-card {
-    display: flex;
-    flex-direction: row; 
-    background-color: #4a59ff; 
-    width: 100%;
-    overflow: hidden;
-}
-
-.news-image-wrapper {
-    width: 40%; 
-    min-width: 110px;
-}
-
-.news-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.news-text-content {
-    width: 60%;
-    padding: 1em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4em;
-    justify-content: flex-start;
-}
-
-.news-text-content h3 {
-    font-size: 1.1em;
-    text-align: left;
-    font-weight: bold;
-}
-
-.news-text-content p {
-    font-size: 0.85em;
-    line-height: 1.4;
-    color: #ffffff;
-    text-align: left;
-}
-
-/* Home Tracklist */
-.tracklist-container {
-    margin-top: 1em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-}
-
-.track-row {
-    background: #444;
-    padding: 0.8em;
-    display: flex;
-    justify-content: flex-start;
-    gap: 0.5em;
-    border-radius: 4px;
-}
-
-.add-icon {
-    margin-left: auto; 
-    color: #ffffff;
-}
-
-.music-content-column h3 {
-    margin-bottom: 1.5em; 
-    margin-top: 0.5em;
-    text-align: center;
-}
-
-.artists-showcase {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2em;
-    width: 100%;
-}
-
-figure {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-figure img {
-    border-radius: 50%;
-    aspect-ratio: 1;
-    width: 130px;
-    object-fit: cover;
-    border: 3px solid #4a59ff;
-}
-
-.textos_aside {
-    margin-top: 0.8em;
-    color: white;
-}
-
-/* Player Fijo */
-.fixed-audio-player {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 80px;
-    background-color: #757575;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 1.5em;
-    z-index: 999;
-    border-top: 3px solid #4a59ff;
-}
-
-.current-track-info {
-    display: flex;
-    align-items: center;
-    gap: 1em;
-}
-
-.mini-cover {
-    width: 45px;
-    height: 45px;
-    background: #444;
-    border-radius: 4px;
-}
-
-.player-controls {
-    display: flex;
-    gap: 1.5em;
-}
-
-.control-btn {
-    background: transparent;
-    color: white;
-    font-size: 1.4em;
-    cursor: pointer;
-}
-
+/* Reglas comunes del reproductor de audio */
+.fixed-audio-player { position: fixed; bottom: 0; left: 0; width: 100%; height: 80px; background-color: #757575; display: flex; justify-content: space-between; align-items: center; padding: 0 1.5em; z-index: 999; border-top: 3px solid #4a59ff; }
+.current-track-info { display: flex; align-items: center; gap: 1em; }
+.mini-cover { width: 45px; height: 45px; border-radius: 4px; object-fit: cover; }
+.player-controls { display: flex; gap: 1.5em; }
+.control-btn { background: transparent; color: white; font-size: 1.1em; font-weight: bold; cursor: pointer; }
 
 /* ==========================================================================
-   3. FORMATO TABLET (PANTALLAS DESDE 768PX HASTA 1199PX)
+   3. FORMATO TABLET (PANTALLAS DESDE 768PX)
    ========================================================================== */
 @media screen and (min-width: 768px) {
+    #btn-menu, .icon-menu { display: none !important; }
+    .dashboard-wrapper { display: flex; flex-direction: row; min-height: 100vh; padding-bottom: 0; }
+    .sidebar-menu { width: 200px; height: 100vh; position: fixed; top: 0; left: 0; padding: 2em 1em; z-index: 100; background-color: #4a59ff; }
+    .sidebar-menu ul { list-style: none; flex-direction: column; gap: 2.2em; justify-content: flex-start; align-items: flex-start; padding-left: 0; }
+    .sidebar-menu a { color: #ffffff; text-decoration: none; font-size: 1.3em; font-weight: bold; transition: color 0.2s ease; }
+    .sidebar-menu a:hover { color: #c9c9c9; }
+    .main-layout { margin-left: 200px; width: calc(100% - 200px); padding: 1.5em; margin-bottom: 80px; display: flex; flex-direction: column; }
+    header { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; margin-bottom: 1.8em; width: 100%; }
+    #user-profile { display: flex; flex-direction: row; align-items: center; gap: 0; }
+    .avatar-user { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; }
+    .profile-name { margin-left: 15px; font-size: 1.5em; white-space: nowrap; }
+    #brand-area { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5em; margin-left: auto; text-align: right; }
+    .brand-text { font-size: 2.3em; font-weight: bold; color: #4a59ff; }
+    .search-box { width: 280px; max-width: none; margin-top: 0; text-align: left; background: #4a59ff; color: white; padding: 0.6em 1em; border-radius: 4px; font-size: 0.9em; }
+    main { display: flex; flex-direction: column; gap: 3em; flex: 1; }
     
-    .dashboard-wrapper {
-        flex-direction: row; 
-        min-height: 100vh;
-        padding-bottom: 0;
-    }
+    /* Clases originales intocables de Tracks y Tabs */
+    .top-tracks-column, .music-content-column { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; }
+    .top10-layout { display: flex; flex-direction: row; gap: 1em; flex-grow: 1; margin-top: 0; margin-bottom: 2em; }
+    .tracklist-container { flex: 1.2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.4vh; }
+    .track-row { flex-grow: 1; width: 100%; display: flex; justify-content: flex-start; align-items: center; padding: 0.2em 1em; font-size: 1.15em; background: #4a4a4a; font-weight: bold; cursor: pointer; border-radius: 4px; transition: background-color 0.2s ease, transform 0.1s ease; }
+    .add-icon { margin-left: auto !important; color: #ffffff; }
+    .track-row:hover { background-color: #4a59ff; color: white; }
+    .track-preview-box { display: flex; flex: 0.8; background-color: #2a2b36; border-radius: 6px; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 1.5em; text-align: center; border: 1px solid #444; transition: all 0.3s ease; }
+    .track-preview-box img { width: 100%; max-width: 200px; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+    .preview-info { display: flex; flex-direction: column; gap: 0.2em; }
+    .preview-info h4 { font-size: 1.6em; color: #ffffff; }
+    .preview-info p { font-size: 1.2em; color: #4a59ff; font-weight: bold; }
+    .preview-details { display: flex; flex-direction: column; gap: 0.5em; }
+    .preview-details p { font-size: 1.1em; color: #b0b0b0; }
+    .preview-details p strong { color: #ffffff; font-weight: 500; }
 
-    .icon-menu {
-        display: none;
-    }
+    .filter-tabs { display: flex; gap: 1em; margin-top: 0.2em; margin-bottom: 2em; flex-wrap: wrap; justify-content: flex-start; }
+    .tab-btn { background: #555; color: white; padding: 0.8em 2.2em; border-radius: 4px; cursor: pointer; font-size: 1.1em; font-weight: bold; flex: 1; text-align: center; }
 
-    .sidebar-menu nav {
-        display: block !important;
-        background-color: transparent;
-        padding: 0;
-        width: 100%;
-    }
+    .artists-showcase { display: flex; flex-direction: row; justify-content: center; gap: 1.5em; width: 100%; margin-bottom: 2em; }
+    figure { width: 30%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    figure img { border-radius: 50%; aspect-ratio: 1; width: 105px; object-fit: cover; border: 3px solid #4a59ff; }
+    .textos_aside { margin-top: 0.8em; color: white; }
 
-    .sidebar-menu {
-        width: 200px;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        padding: 2em 1em;
-        z-index: 100;
-    }
+    .albums-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; grid-template-rows: repeat(2, 1fr) !important; gap: 0.5em; margin-top: 0; flex-grow: 1; }
+    .albums-grid-4col { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0.5em; margin-top: 0; flex-grow: 1; }
+    .album-card { width: 100%; height: 100%; border-radius: 4px; overflow: hidden; }
+    .album-card img { width: 100%; height: 100% !important; object-fit: cover !important; }
 
-    .sidebar-menu ul {
-        flex-direction: column;
-        gap: 1.5em;
-        justify-content: flex-start;
-        align-items: flex-start;
-    }
+    .mini-artists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; margin-top: 0.5em; margin-bottom: 1em; }
+    .artist-circle { display: flex; flex-direction: column; align-items: center; gap: 0.4em; }
+    .artist-circle img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; border: 2px solid #4a59ff; }
+    .artist-circle span { font-size: 0.85em; font-weight: bold; }
 
-    .main-layout {
-        margin-left: 200px;
-        width: calc(100% - 200px);
-        padding: 1.5em;
-        margin-bottom: 80px;
-    }
+    .desktop-only { display: none !important; }
+    .featured-tracks-container { display: flex; flex-direction: column; gap: 1em; width: 100%; }
+    .music-row-card { display: flex; flex-direction: row; background-color: #4a59ff; height: 90px; border-radius: 4px; align-items: center; }
+    .track-cover-wrapper { width: 90px; height: 90px; }
+    .track-cover-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px 0 0 4px; }
+    .track-row-text { flex: 1; padding-left: 1.2em; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .track-row-text h4 { font-size: 1.2em; color: #ffffff; margin-bottom: 0.1em; }
+    .track-row-text p { font-size: 0.95em; color: #c9c9c9; font-weight: bold; margin: 0; }
+    .album-info { text-align: center; margin-top: 0.4em; }
+    .album-info h4 { font-size: 1.05em; margin-bottom: 0.1em; }
+    .album-info p { font-size: 0.85em; color: #4a59ff; font-weight: bold; }
 
-    header {
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 1em 2em;
-    }
+    /* Noticias y Shows Tablet */
+    .news-mini-card, .show-mini-card { display: flex; background: #4a59ff; border-radius: 6px; overflow: hidden; }
+    .news-mini-img, .show-mini-img { width: 150px; flex-shrink: 0; }
+    .news-mini-img img, .show-mini-img img { width: 100%; height: 100%; object-fit: cover; }
+    .news-mini-text, .show-mini-text { padding: 1.2em; display: flex; flex-direction: column; justify-content: center; }
+    .news-mini-text h4, .show-mini-text h4 { font-size: 1.3em; margin-bottom: 0.3em; color: white; }
+    .news-mini-text p, .show-mini-text p { font-size: 1em; color: #e2e8f0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    #user-profile {
-        flex-direction: row;
-        gap: 0;
-    }
+    /* === ARTISTA TABLET === */
+    .artist-body #user-profile { display: none !important; }
+    .artist-profile-main { display: flex; flex-direction: column; gap: 2em; }
+    .artist-left-col, .artist-right-col { display: flex; flex-direction: column; gap: 2em; }
+    .artist-header-left { display: flex; align-items: center; gap: 1.5em; }
+    .artist-round-img { width: 140px; height: 140px; border-radius: 50%; aspect-ratio: 1/1; object-fit: cover; border: 4px solid #4a59ff; }
+    .artist-header-left h2 { font-size: 2.2em; }
+    .artist-about-blue { background-color: #4a59ff; border-radius: 8px; padding: 1.5em; color: white; }
+    .artist-about-blue h3 { margin-bottom: 0.5em !important; font-size: 1.2em; color: #fff; }
+    .artist-about-blue p { font-size: 1em; line-height: 1.5; }
+    .artist-top-tracks { display: flex; flex-direction: column; gap: 0.5em; }
+    .artist-top-tracks .track-row img { width: 45px; height: 45px; border-radius: 4px; margin: 0 15px; }
+    .artist-albums-showcase { display: flex; flex-direction: column; gap: 0.5em; }
+    .album-showcase-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; }
+    .album-showcase-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 6px; }
 
-    .avatar-user {
-        width: 90px;         
-        height: 90px;
-    }
+    /* --- CORRECCIÓN TABLET: FOTOS OCUPAN TODO EL ANCHO --- */
+    .artist-feed-quarter { display: flex; flex-direction: column; gap: 1em; }
+    .ig-feed-grid-small { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.8em; width: 100%; } /* 6 columnas llenan todo el ancho */
+    .ig-feed-grid-small img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; }
 
-    .profile-name {
-        margin-left: 15px;
-        font-size: 1.5em;
-    }
-
-    #brand-area {
-        display: flex;
-        flex-direction: column;  
-        align-items: flex-end;   
-        gap: 0.5em;
-        margin-left: auto;       
-        text-align: right;
-    }
-
-    .brand-text {
-        display: inline;
-    }
-
-    .search-box {
-        width: 280px;            
-        max-width: none;
-        margin-top: 0;
-        text-align: left;        
-    }
-
-    main {
-        flex-direction: column;
-        gap: 3em;
-    }
-
-    .tab-btn {
-        padding: 0.8em 2.2em;
-        font-size: 1.1em;
-        max-width: none;
-    }
-
-    .featured-tracks-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr; 
-        gap: 1.5em;
-    }
-
-    .news-feed {
-        display: grid;
-        grid-template-columns: 1fr; 
-        gap: 2em;
-    }
-
-    .news-card {
-        max-width: 800px;
-        margin: 0 auto;
-    }
-
-    .artists-showcase {
-        flex-direction: row;
-        justify-content: center;
-        gap: 1.5em;
-    }
-
-    figure {
-        width: 30%;
-    }
-
-    .music-grid-3col {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.5em;
-    }
+    /* === MENSAJES TABLET === */
+    .msg-split-layout { display: flex; flex-direction: column; }
+    .msg-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1em; }
+    .msg-top-bar h2 { font-size: 2.5em; margin: 0 !important; }
+    .msg-filter-icon { font-size: 2em; cursor: pointer; color: #c9c9c9; }
+    .msg-search-box { background: #4a59ff; color: white; padding: 0.8em 1em; border-radius: 4px; margin-bottom: 2em; display: flex; align-items: center; }
+    .msg-search-box input { background: transparent; border: none; color: white; outline: none; font-size: 1.2em; width: 100%; }
+    .msg-search-box input::placeholder { color: #e2e8f0; }
+    
+    .chat-list-container { display: flex; flex-direction: column; gap: 0.8em; }
+    .chat-row-msg { display: flex; align-items: center; background: #4a59ff; padding: 1em 1.5em; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+    .chat-row-msg:hover { background: #3b48db; }
+    .chat-avatar-msg { width: 60px; height: 60px; border-radius: 50%; background: #ccc; margin-right: 1.5em; flex-shrink: 0; object-fit: cover; }
+    .chat-name-msg { flex-grow: 1; font-size: 1.4em; color: white; }
+    .chat-meta { display: flex; align-items: center; gap: 1em; }
+    .unread-dot { width: 14px; height: 14px; border-radius: 50%; background: #ff6b6b; display: none; }
+    .unread-dot.active { display: block; }
+    .chat-options { font-size: 1.8em; color: #1a1a1a; font-weight: bold; }
+    .chat-detail-column { display: none; }
 }
 
 /* ==========================================================================
    4. FORMATO DESKTOP (PANTALLAS GRANDES DESDE 1200PX)
    ========================================================================== */
 @media screen and (min-width: 1200px) {
+    html, body, .dashboard-wrapper { height: 100vh; overflow: hidden !important; }
+    .sidebar-menu { width: 240px; padding: 3em 2em; }
+    .sidebar-menu a { font-size: 1.4em; }
+    .main-layout { margin-left: 240px; width: calc(100% - 240px); height: calc(100vh - 80px); padding: 1.2em 3em; }
+    header { gap: 3.5em; margin-bottom: 1.5em; }
+    #user-profile { flex: 1.4; }
+    .avatar-user { width: 80px; height: 80px; }
+    #brand-area { flex: 1; gap: 0.5em; }
+    .brand-text { font-size: 2.8em; }
+    .search-box { width: calc((100% - 2em) / 3); }
+
+    main { flex-direction: row; gap: 3.5em; align-items: stretch; }
+
+    .music-left-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.5em; height: 100%; }
+    .music-right-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; height: 100%; }
+    .music-left-col > div:nth-child(3) { display: flex; flex-direction: column; flex-grow: 1; }
     
-    .sidebar-menu {
-        width: 240px;
-        padding: 3em 2em;
-    }
+    .top-tracks-column { flex: 1.4; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
+    .music-content-column { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
 
-    .main-layout {
-        margin-left: 240px;
-        width: calc(100% - 240px);
-        padding: 2.5em 4em;
-    }
+    h2 { font-size: 1.4em; margin-bottom: 0.2em !important; }
+    h3 { font-size: 1.1em; margin-bottom: 0.8em !important; color: #c9c9c9; }
 
-    .avatar-user {
-        width: 100px; 
-        height: 100px;
-    }
+    .music-right-col .albums-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; grid-template-rows: repeat(3, 1fr) !important; gap: 1em 0.8em; margin-top: 1em; flex-grow: 1; align-content: space-between; }
+    .music-right-col .album-card { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: transparent; text-align: center; }
+    .music-right-col .album-card img { width: 100% !important; height: auto !important; aspect-ratio: 1/1 !important; object-fit: cover !important; margin: 0 auto; border-radius: 4px; }
+    .music-right-col .album-info { margin-top: 0.6em; }
 
-    /* ¡ACTIVACIÓN EXCLUSIVA DESKTOP! Abre las dos columnas internas de contenido */
-    .music-page-main {
+    .mini-artists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-top: 0; margin-bottom: 0; }
+    .artist-circle { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
+    .artist-circle img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #4a59ff; }
+    .artist-circle span { font-size: 1em; font-weight: bold; color: #fff; }
+
+    .desktop-only { display: flex !important; }
+    .featured-tracks-container { display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.5vh; flex-grow: 1; margin-bottom: 0; height: 100%; overflow: hidden; }
+    .music-row-card { flex: 1; display: flex; align-items: center; min-height: 0; max-height: 70px; background-color: #4a59ff; border-radius: 4px; }
+    .track-cover-wrapper { height: 100%; width: auto; aspect-ratio: 1/1; flex-shrink: 0; }
+
+    /* === NOTICIAS: DESKTOP === */
+    .news-main-container { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .news-split-layout { display: flex; flex-direction: row; gap: 3.5em; flex-grow: 1; overflow: hidden; margin-top: 0.2em; }
+    .news-left-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .news-list-column { display: flex; flex-direction: column; gap: 1em; overflow-y: auto; padding-right: 0.5em; flex-grow: 1; }
+    .news-list-column::-webkit-scrollbar { width: 6px; }
+    .news-list-column::-webkit-scrollbar-thumb { background: #4a59ff; border-radius: 4px; }
+    .news-mini-card { cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .news-mini-card:hover { transform: translateX(5px); background-color: #3b48db; }
+    .news-detail-column { flex: 1.2; display: flex !important; flex-direction: column; background: #2a2b36; border-radius: 8px; padding: 2em; border: 1px solid #444; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .news-detail-column img { width: 100%; height: 350px; object-fit: cover; border-radius: 6px; margin-bottom: 2em; }
+    .news-detail-column h2 { font-size: 2.2em; margin-bottom: 0.5em !important; color: #ffffff; }
+    .news-detail-column p { font-size: 1.15em; line-height: 1.6; color: #c9c9c9; }
+
+    /* === SHOWS: DESKTOP === */
+    .shows-page-main { display: flex; flex-direction: row; gap: 3.5em; height: 100%; overflow: hidden; margin-top: 0.2em; }
+    .shows-left-col { flex: 1; display: flex; flex-direction: column; gap: 1.5em; height: 100%; overflow: hidden; }
+    .main-show-card { flex: 1; display: flex; flex-direction: column; background: #2a2b36; border-radius: 8px; overflow: hidden; border: 1px solid #444; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .main-show-card img { width: 100%; height: 60%; object-fit: cover; }
+    .main-show-text { padding: 1.5em; display: flex; flex-direction: column; justify-content: center; flex-grow: 1; }
+    .main-show-text h3 { font-size: 1.8em; color: #4a59ff; margin-bottom: 0.3em !important; }
+    .main-show-text p { font-size: 1.1em; color: #c9c9c9; line-height: 1.4; }
+    .next-shows-container { flex: 1; display: flex; flex-direction: column; background: #2a2b36; border-radius: 8px; padding: 1.5em; border: 1px solid #444; overflow: hidden; }
+    .calendar-list { display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.5vh; overflow: hidden; margin-top: 1em; padding-right: 0; flex-grow: 1; }
+    .calendar-row { flex: 1; display: flex; align-items: center; background: #363636; padding: 0.5em 0.8em; border-radius: 6px; gap: 1em; min-height: 0; }
+    .shows-right-col { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .shows-list-column { display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.5vh; overflow: hidden; padding-right: 0; margin-top: 0.5em; flex-grow: 1; }
+    .show-mini-card { flex: 1; display: flex; background: #4a59ff; border-radius: 6px; overflow: hidden; min-height: 0; cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .show-mini-card:hover { transform: translateX(5px); background-color: #3b48db; }
+    .show-mini-img { height: 100%; width: 140px; flex-shrink: 0; }
+
+    /* === ARTISTA: DESKTOP (Split Invertido sin alterar globales) === */
+    .artist-body #user-profile { display: none !important; } 
+    .artist-profile-main {
         display: flex;
-        flex-direction: row !important;
-        gap: 4em;
-        align-items: flex-start;
+        flex-direction: row;
+        gap: 3.5em;
+        height: 100%;
         width: 100%;
+        overflow: hidden; 
     }
 
-    /* Columna de Título + Categorías + Rectángulos de Solomun/Soda */
-    .music-left-col {
+    /* Columna Izquierda: Perfil, About, Botones, Top 5, Albums */
+    .artist-left-col {
         flex: 1;
         display: flex;
         flex-direction: column;
+        gap: 1.5em;
+        overflow-y: auto; 
+        padding-right: 0.5em;
+    }
+    .artist-left-col::-webkit-scrollbar { width: 6px; }
+    .artist-left-col::-webkit-scrollbar-thumb { background: #4a59ff; border-radius: 4px; }
+
+    .artist-header-left {
+        display: flex;
+        align-items: center;
+        gap: 1.5em;
+        margin-bottom: 0.5em;
     }
 
-    /* Fuerza a que los rectángulos destacados se apilen prolijamente uno abajo del otro en esta columna */
-    .music-left-col .featured-tracks-container {
+    .artist-round-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border: 4px solid #4a59ff;
+        flex-shrink: 0;
+    }
+
+    .artist-header-left h2 {
+        font-size: 2.5em;
+    }
+
+    .artist-about-blue {
+        background-color: #4a59ff;
+        border-radius: 8px;
+        padding: 1.5em;
+        color: white;
+    }
+
+    .artist-about-blue h3 {
+        color: white;
+        margin-bottom: 0.5em !important;
+        font-size: 1.2em;
+    }
+
+    .artist-about-blue p {
+        font-size: 0.95em;
+        line-height: 1.5;
+    }
+
+    /* Top 5 Tracks - Usa .track-row original */
+    .artist-top-tracks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+    .artist-top-tracks .track-row img {
+        width: 45px;
+        height: 45px;
+        border-radius: 4px;
+        margin: 0 15px;
+    }
+    .track-row-details {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .track-row-details span {
+        font-size: 0.8em;
+        color: #c9c9c9;
+        font-weight: normal;
+    }
+
+    /* Vidriera de Albumes */
+    .artist-albums-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+    .album-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1em;
+    }
+    .album-showcase-grid img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #444;
+        transition: transform 0.2s;
+        cursor: pointer;
+    }
+    .album-showcase-grid img:hover { transform: scale(1.05); }
+
+    /* Columna Derecha: Fotos y Noticias */
+    .artist-right-col {
+        flex: 1.2;
         display: flex;
         flex-direction: column;
         gap: 1.5em;
+        height: 100%;
+        overflow: hidden;
     }
 
-    .music-left-col .filter-tabs {
-        justify-content: flex-start; /* Alineación limpia al borde izquierdo */
-    }
-
-    /* Columna del mosaico de los 6 álbumes (Toma un espacio equilibrado e independiente) */
-    .music-right-col {
-        flex: 1.3;
-        margin-top: 3.5em; /* Compensa la altura del título y categorías de la izquierda */
-    }
-
-    .news-main-container {
+    .artist-feed-quarter {
+        flex: 0.25; 
+        display: flex;
         flex-direction: column;
+    }
+
+    /* --- CORRECCIÓN DESKTOP: FOTOS OCUPAN TODO EL ANCHO (6 COLUMNAS) --- */
+    .ig-feed-grid-small {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); 
+        gap: 0.5em;
         width: 100%;
     }
 
-    .news-feed {
-        grid-template-columns: repeat(2, 1fr); 
-        gap: 2em;
+    .ig-feed-grid-small img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    .ig-feed-grid-small img:hover { transform: scale(0.95); opacity: 0.8; }
+
+    .artist-news-section {
+        flex: 0.75; 
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
     }
 
-    .news-card {
-        max-width: 100%;
+    .artist-news-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        overflow-y: auto;
+        padding-right: 0.5em;
+        height: 100%;
+    }
+    
+    .artist-news-list::-webkit-scrollbar { width: 6px; }
+    .artist-news-list::-webkit-scrollbar-thumb { background: #4a59ff; border-radius: 4px; }
+
+    /* === MENSAJES DESKTOP === */
+    .messages-page-main {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
     }
 
-    .top-tracks-column {
-        flex: 1; 
+    .msg-split-layout {
+        display: flex;
+        flex-direction: row;
+        gap: 3.5em;
+        flex-grow: 1;
+        overflow: hidden;
+        height: 100%;
     }
 
-    .music-content-column {
-        flex: 1.4; 
+    .msg-left-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
     }
 
-    .albums-grid, .music-grid-3col {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.5em;
+    .msg-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.8em; 
     }
+
+    .msg-top-bar h2 { font-size: 2.2em; margin: 0 !important; }
+    .msg-filter-icon { font-size: 1.8em; cursor: pointer; color: #c9c9c9; }
+
+    .msg-search-box {
+        background: #4a59ff;
+        color: white;
+        padding: 0.6em 1em;
+        border-radius: 4px;
+        margin-bottom: 1em;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .msg-search-box input {
+        background: transparent;
+        border: none;
+        color: white;
+        outline: none;
+        font-size: 1em;
+        width: 100%;
+    }
+    
+    .msg-search-box input::placeholder { color: #e2e8f0; }
+
+    .chat-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5vh;
+        overflow-y: auto;
+        padding-right: 0.5em;
+        flex-grow: 1;
+    }
+    
+    .chat-list-container::-webkit-scrollbar { width: 6px; }
+    .chat-list-container::-webkit-scrollbar-thumb { background: #4a59ff; border-radius: 4px; }
+
+    .chat-row-msg {
+        display: flex;
+        align-items: center;
+        background: #4a59ff;
+        padding: 0.8em 1em;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.1s;
+    }
+
+    .chat-row-msg:hover, .chat-row-msg.active {
+        background: #3b48db;
+    }
+
+    .chat-avatar-msg {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ccc;
+        margin-right: 1em;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    .chat-name-msg {
+        flex-grow: 1;
+        font-size: 1.2em;
+        color: white;
+        font-weight: 500;
+    }
+
+    .chat-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+    }
+
+    .unread-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff6b6b;
+        display: none;
+    }
+    .unread-dot.active { display: block; }
+
+    .chat-options {
+        font-size: 1.5em;
+        color: #1a1a1a;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .chat-detail-column {
+        flex: 1.8; 
+        display: flex !important;
+        flex-direction: column;
+        background: #2a2b36;
+        border-radius: 8px;
+        border: 1px solid #444;
+        overflow: hidden;
+        height: 100%; 
+    }
+
+    .chat-window-header {
+        display: flex;
+        align-items: center;
+        padding: 1.2em 1.5em;
+        background: #363636;
+        border-bottom: 2px solid #444;
+    }
+
+    .chat-window-header .chat-avatar-msg {
+        width: 50px;
+        height: 50px;
+        margin-right: 1.5em;
+    }
+
+    .chat-window-header .chat-name-msg {
+        font-size: 1.5em;
+        font-weight: bold;
+    }
+
+    .chat-window-messages {
+        flex-grow: 1;
+        padding: 1.5em;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2em;
+    }
+
+    .chat-window-messages::-webkit-scrollbar { width: 6px; }
+    .chat-window-messages::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+
+    .chat-bubble {
+        max-width: 65%;
+        padding: 1em 1.2em;
+        border-radius: 20px;
+        font-size: 1.05em;
+        line-height: 1.4;
+        color: white;
+    }
+
+    .bubble-received {
+        background: #444;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+    }
+
+    .bubble-sent {
+        background: #4a59ff;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+    }
+
+    .chat-window-input {
+        display: flex;
+        padding: 1.5em;
+        background: #363636;
+        border-top: 2px solid #444;
+        gap: 1em;
+        align-items: center;
+    }
+
+    .chat-input-field {
+        flex-grow: 1;
+        background: #222;
+        border: none;
+        padding: 1em 1.5em;
+        border-radius: 30px;
+        color: white;
+        outline: none;
+        font-size: 1.05em;
+    }
+
+    .chat-input-field::placeholder { color: #888; }
+
+    .chat-send-btn {
+        background: #4a59ff;
+        color: white;
+        border: none;
+        padding: 1em 1.5em;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .chat-send-btn:hover { background: #3b48db; }
 }

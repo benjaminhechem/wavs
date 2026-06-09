@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>WAVS - Música</title>
+    <title>WAVS - Music</title>
     <link href="css/estilo.css" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 </head>
@@ -16,12 +16,12 @@
             
             <nav>
                 <ul>
-                    <li><a href="index.html">TOP 10</a></li>
+                    <li><a href="index.html">WAVS TOP 10</a></li>
                     <li><a href="musica.html" class="active">Music</a></li>
-                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="noticias.html">News</a></li>
                     <li><a href="shows.html">Shows</a></li>
-                    <li><a href="aboutwavs.html">About</a></li>
-                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="artist.html">Artist</a></li>
+                    <li><a href="mensajes.html">Messages</a></li>
                 </ul>
             </nav>
         </aside>
@@ -35,67 +35,203 @@
                 </div>
                 <div id="brand-area">
                     <span class="brand-text">WAVS</span>
-                    <div class="search-box">Buscar...</div>
+                    <div class="search-box">Search...</div>
                 </div>
             </header>
 
             <main class="music-page-main">
                 
-                <div class="music-left-col">
-                    <div class="music-title-bar">
-                        <h2>Música</h2>
-                        <span class="settings-icon"></span>
-                    </div>
-
-                    <div class="filter-tabs">
-                        <button class="tab-btn active">Playlists</button>
-                        <button class="tab-btn">Podcast</button>
-                        <button class="tab-btn">Radio</button>
-                    </div>
-
-                    <div class="featured-tracks-container">
-                        <div class="music-row-card">
-                            <div class="track-cover-wrapper">
-                                <img src="imagenes/album7.jpg" alt="Portada album1">
-                            </div>
-                            <div class="track-row-text">
-                                <span>Solomun - GOOD</span>
-                            </div>
-                        </div>
-
-                        <div class="music-row-card">
-                            <div class="track-cover-wrapper">
-                                <img src="imagenes/album2.jpg" alt="Portada album2">
-                            </div>
-                            <div class="track-row-text">
-                                <span>Soda - Hola</span>
-                            </div>
+                <section class="music-left-col">
+                    <div>
+                        <h2>Categories</h2>
+                        <div class="filter-tabs">
+                            <button class="tab-btn">Playlists</button>
+                            <button class="tab-btn">Podcast</button>
+                            <button class="tab-btn">Radio</button>
                         </div>
                     </div>
-                </div>
 
-                <div class="music-right-col">
-                    <div class="albums-grid music-grid-3col">
-                        <div class="album-card">
-                            <img src="imagenes/album1.jpg" alt="Portada album1">
-                        </div>
-                        <div class="album-card">
-                            <img src="imagenes/album2.jpg" alt="Portada album2">
-                        </div>
-                        <div class="album-card">
-                            <img src="imagenes/album3.webp" alt="Portada album3">
-                        </div>
-                        <div class="album-card">
-                            <img src="imagenes/album4.jpg" alt="Portada album4">
-                        </div>
-                        <div class="album-card">
-                            <img src="imagenes/album5.jpg" alt="Portada album5">
-                        </div>
-                        <div class="album-card">
-                            <img src="imagenes/album6.jpg" alt="Portada album6">
+                    <div>
+                        <h3 style="margin-bottom: 0.5em !important; color: #c9c9c9;">Top Artists</h3>
+                        <div class="mini-artists-grid">
+                            <div class="artist-circle">
+                                <img src="imagenes/solomun.jpg" alt="Solomun">
+                                <span>Solomun</span>
+                            </div>
+                            <div class="artist-circle">
+                                <img src="imagenes/jamiejones.jpg" alt="Jamie Jones">
+                                <span>Jamie Jones</span>
+                            </div>
+                            <div class="artist-circle">
+                                <img src="imagenes/ninakraviz" alt="Nina Kraviz">
+                                <span>Nina Kraviz</span>
+                            </div>
+                            <div class="artist-circle">
+                                <img src="imagenes/album4.jpg" alt="Peggy Gou">
+                                <span>Peggy Gou</span>
+                            </div>
+                            <div class="artist-circle">
+                                <img src="imagenes/album5.jpg" alt="Carl Cox">
+                                <span>Carl Cox</span>
+                            </div>
+                            <div class="artist-circle">
+                                <img src="imagenes/album6.jpg" alt="Tale of Us">
+                                <span>Tale of Us</span>
+                            </div>
                         </div>
                     </div>
-                </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 0.5em !important; color: #c9c9c9;">Featured Tracks</h3>
+                        <div class="featured-tracks-container">
+                            <div class="music-row-card">
+                                <div class="track-cover-wrapper"><img src="imagenes/album1.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>GOOD</h4>
+                                    <p>Solomun</p>
+                                </div>
+                            </div>
+                            <div class="music-row-card">
+                                <div class="track-cover-wrapper"><img src="imagenes/album2.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Be mine</h4>
+                                    <p>Circo Loco</p>
+                                </div>
+                            </div>
+                            <div class="music-row-card">
+                                <div class="track-cover-wrapper"><img src="imagenes/album3.webp" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Techno</h4>
+                                    <p>Nina Kraviz</p>
+                                </div>
+                            </div>
+                            <div class="music-row-card">
+                                <div class="track-cover-wrapper"><img src="imagenes/album4.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Crazy</h4>
+                                    <p>Loop</p>
+                                </div>
+                            </div>
+
+                            <div class="music-row-card desktop-only">
+                                <div class="track-cover-wrapper"><img src="imagenes/album5.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Low your self</h4>
+                                    <p>Onzimiss</p>
+                                </div>
+                            </div>
+                            <div class="music-row-card desktop-only">
+                                <div class="track-cover-wrapper"><img src="imagenes/album6.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Classic Jams</h4>
+                                    <p>11</p>
+                                </div>
+                            </div>
+                            <div class="music-row-card desktop-only">
+                                <div class="track-cover-wrapper"><img src="imagenes/album1.jpg" alt="Track"></div>
+                                <div class="track-row-text">
+                                    <h4>Patience</h4>
+                                    <p>Cry</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="music-right-col">
+                    <h2>Library</h2>
+                    <div class="albums-grid">
+                        
+                        <div class="album-card">
+                            <img src="imagenes/album1.jpg" alt="Portada 1">
+                            <div class="album-info">
+                                <h4>Aria</h4>
+                                <p>Argy</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album2.jpg" alt="Portada 2">
+                            <div class="album-info">
+                                <h4>Rushing</h4>
+                                <p>Jamie Jones</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album3.webp" alt="Portada 3">
+                            <div class="album-info">
+                                <h4>Take It</h4>
+                                <p>Dom Dolla</p>
+                            </div>
+                        </div>
+
+                        <div class="album-card">
+                            <img src="imagenes/album4.jpg" alt="Portada 4">
+                            <div class="album-info">
+                                <h4>Starry Night</h4>
+                                <p>Peggy Gou</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album5.jpg" alt="Portada 5">
+                            <div class="album-info">
+                                <h4>Push Pull</h4>
+                                <p>Fisher</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album6.jpg" alt="Portada 6">
+                            <div class="album-info">
+                                <h4>Time</h4>
+                                <p>Tale of Us</p>
+                            </div>
+                        </div>
+
+                        <div class="album-card">
+                            <img src="imagenes/album1.jpg" alt="Portada 7">
+                            <div class="album-info">
+                                <h4>Consciousness</h4>
+                                <p>Anyma</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album2.jpg" alt="Portada 8">
+                            <div class="album-info">
+                                <h4>Turn On The Lights</h4>
+                                <p>Fred again..</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album3.webp" alt="Portada 9">
+                            <div class="album-info">
+                                <h4>Relax My Eyes</h4>
+                                <p>CamelPhat</p>
+                            </div>
+                        </div>
+                        
+                        <div class="album-card">
+                            <img src="imagenes/album4.jpg" alt="Portada 10">
+                            <div class="album-info">
+                                <h4>Saving Up</h4>
+                                <p>Dom Dolla</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album5.jpg" alt="Portada 11">
+                            <div class="album-info">
+                                <h4>Adagio For Square</h4>
+                                <p>Amelie Lens</p>
+                            </div>
+                        </div>
+                        <div class="album-card">
+                            <img src="imagenes/album6.jpg" alt="Portada 12">
+                            <div class="album-info">
+                                <h4>Miracle</h4>
+                                <p>Calvin Harris</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
 
             </main>
         </div>
@@ -103,7 +239,7 @@
 
     <footer class="fixed-audio-player">
         <div class="current-track-info">
-            <div class="mini-cover"></div>
+            <img src="imagenes/album1.jpg" alt="Track Cover" class="mini-cover">
             <span>BLA BLA BLA - J. Jones</span>
         </div>
         <div class="player-controls">
